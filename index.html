@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>BlueWave Sites</title>
+<style>
+:root{--bg:#07111f;--panel:#101e31;--panel2:#14263d;--line:#263b55;--blue:#1688ff;--cyan:#35d5ff;--text:#eef5ff;--muted:#9db0c8;--danger:#ff667a;--ok:#42d6a0;--gold:#ffc76a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 12% 0%,#12365b 0,transparent 30%),linear-gradient(145deg,#050d18,#09182b 55%,#07111f);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;background-image:linear-gradient(#64aaff18 1px,transparent 1px),linear-gradient(90deg,#64aaff18 1px,transparent 1px);background-size:42px 42px;z-index:-1}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #258ce8;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,#1688ff,#0864d8);color:white;font-weight:750;transition:transform .18s,filter .18s}button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:active{transform:scale(.98)}button.secondary{background:#1a304a;border-color:#34516f}button.danger{background:#812d42;border-color:#a9475c}button.ghost{background:transparent;border-color:#34516f}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#091729;color:var(--text);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #35d5ff18}textarea{min-height:105px;resize:vertical}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}a{color:#80c8ff}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}.wrap{max-width:1200px;margin:auto;padding:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid #28425e;background:#071525ed;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}.brand{font-size:21px;font-weight:950}.brand span{color:#36a0ff;text-shadow:0 0 18px #1688ff66}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hero{padding:58px 0 38px;max-width:790px;animation:rise .65s both}.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.03;margin:14px 0;letter-spacing:-1.5px}.hero h1 em{font-style:normal;color:#42a5ff;text-shadow:0 0 22px #1688ff55}.hero p{color:var(--muted);font-size:17px;line-height:1.65}.tag{display:inline-block;color:#8bc8ff;background:#102e4e;border:1px solid #1b568b;padding:6px 10px;border-radius:30px;font-size:12px;letter-spacing:.4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.panel,.stat{background:linear-gradient(150deg,#12243aee,#0b192bee);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 30px #0002}.service{transition:transform .2s,border-color .2s}.service:hover{transform:translateY(-3px);border-color:#4388bd}.stat strong{font-size:27px;display:block;margin-top:8px}.section-title{margin:28px 0 14px;font-size:20px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button{background:#172b43;border-color:#2d4968}.nav button.active{background:linear-gradient(135deg,#1688ff,#0864d8)}.item{border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0;background:#0b192b}.item h3{margin:0 0 8px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pill{font-size:11px;padding:5px 9px;border-radius:20px;background:#183858;color:#a8d7ff;border:1px solid #28577d}.pill.ok{background:#103c35;color:#80e8c0;border-color:#1b735d}.pill.warn{background:#47351d;color:#ffd58d;border-color:#82602c}.pill.bad{background:#481f2c;color:#ff9cac;border-color:#82384b}.msg{padding:10px 12px;border-radius:12px;background:#142943;margin:8px 0;max-width:85%;overflow-wrap:anywhere}.msg.mine{margin-left:auto;background:#0757a5}.notice{padding:12px;border-radius:10px;background:#182e49;margin:10px 0}.error{color:#ff9aa8}.success{color:#7ce5bd}.footer{padding:35px 0;color:var(--muted);border-top:1px solid var(--line);margin-top:45px}.authbox{max-width:480px;margin:40px auto}.divider{height:1px;background:var(--line);margin:18px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}.progress{height:8px;background:#1b3048;border-radius:20px;overflow:hidden;margin:12px 0}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#1688ff,#35d5ff);border-radius:20px;transition:width .45s}.step-list{display:grid;gap:9px;margin-top:12px}.step{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.dot{width:10px;height:10px;border-radius:50%;background:#40546a;flex:none}.step.done{color:#8de6c2}.step.done .dot{background:var(--ok);box-shadow:0 0 0 4px #42d6a022}.step.current{color:#9bd3ff}.step.current .dot{background:var(--blue);box-shadow:0 0 0 4px #1688ff25;animation:pulse 1.5s infinite}.footer-note{font-size:12px;color:var(--muted);line-height:1.5}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{box-shadow:0 0 0 7px #1688ff12}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.wrap{padding:16px}.top{padding:12px 15px}.brand{font-size:18px}.hero{padding-top:36px}.top-actions button{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Blue<span>Wave</span> Sites</div>
+  <div class="top-actions"><span id="who" class="muted small"></span><button id="loginTop" onclick="showAuth()">Entrar</button><button id="logoutTop" class="secondary hidden" onclick="logout()">Sair</button></div>
+</header>
+<main class="wrap">
+<section id="publicHome">
+  <div class="hero"><span class="tag">SOLUÇÕES DIGITAIS</span><h1>Seu projeto merece uma presença digital <em>incrível.</em></h1><p>A BlueWave Sites cria experiências digitais modernas para marcas, negócios, criadores e projetos.</p><div class="actions"><button onclick="showAuth('signup')">Solicitar projeto</button><button class="secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Conhecer serviços</button></div></div>
+  <h2 class="section-title" id="services">O que podemos criar</h2><div class="grid"><div class="panel service"><h3>Sites empresariais</h3><p class="muted">Apresente sua empresa com profissionalismo.</p></div><div class="panel service"><h3>Lojas virtuais</h3><p class="muted">Uma vitrine digital para seus produtos.</p></div><div class="panel service"><h3>Sites para games</h3><p class="muted">Páginas para jogos, comunidades e criadores.</p></div><div class="panel service"><h3>Portfólios e blogs</h3><p class="muted">Mostre seus trabalhos e compartilhe conteúdo.</p></div></div>
+  <h2 class="section-title">Como funciona</h2><div class="grid"><div class="panel"><b>01 · Solicitação</b><p class="muted">Conte sua ideia e os recursos desejados.</p></div><div class="panel"><b>02 · Orçamento e pagamento</b><p class="muted">A equipe combina o valor e disponibiliza a cobrança.</p></div><div class="panel"><b>03 · Desenvolvimento</b><p class="muted">Acompanhe o andamento pelo painel.</p></div></div>
+</section>
+<section id="auth" class="authbox hidden"><div class="panel"><h2 id="authTitle">Entrar na BlueWave</h2><p class="muted">Acesse sua conta ou crie seu cadastro.</p><div id="authMessage" class="small"></div><div id="nameField" class="hidden"><label>Seu nome</label><input id="authName" maxlength="100" autocomplete="name"></div><label>E-mail</label><input id="authEmail" type="email" autocomplete="email"><label>Senha</label><input id="authPassword" type="password" autocomplete="current-password"><div class="actions"><button onclick="submitAuth()">Continuar</button><button class="secondary" onclick="googleLogin()">Entrar com Google</button></div><div class="divider"></div><p class="muted small" id="authSwitch"></p><button class="secondary" onclick="showPublic()">Voltar ao início</button></div></section>
+<section id="app" class="hidden"><div class="row"><div><span class="tag" id="roleTag">ÁREA DO CLIENTE</span><h1 id="welcome">Painel</h1></div><button class="secondary" onclick="refreshCurrent()">Atualizar</button></div><nav class="nav" id="nav"></nav><div id="view"></div></section>
+<footer class="footer">© 2026 BlueWave Sites · Plataforma de atendimento e acompanhamento de projetos.</footer>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,sendEmailVerification} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,addDoc,getDocs,query,where,orderBy,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyB0A6dFEmMb15mS0D1LeF8XsNGyBzX1_ac",authDomain:"blue-wave-74d90.firebaseapp.com",projectId:"blue-wave-74d90",storageBucket:"blue-wave-74d90.firebasestorage.app",messagingSenderId:"503087999942",appId:"1:503087999942:web:f1f5ed118ee1c47326a0c7",measurementId:"G-EE4PMZSE2R"};
+const ADMIN_UID="JSn9gXWoOlclzxdhThVjKCqpl432";
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
+let currentUser=null,isAdmin=false,authMode="login",currentPage="inicio",currentChatId=null,chatUnsub=null;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateText=v=>v?.toDate?v.toDate().toLocaleString("pt-BR"):"—";
+const money=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function say(id,text,type="error"){const el=$(id);if(el){el.className=type;el.textContent=text}}
+function show(id){["publicHome","auth","app"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+window.showPublic=()=>show("publicHome");
+window.showAuth=(mode="login")=>{authMode=mode;show("auth");$("authTitle").textContent=mode==="signup"?"Criar conta":"Entrar na BlueWave";$("nameField").classList.toggle("hidden",mode!=="signup");$("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";say("authMessage","","muted");$("authSwitch").innerHTML=mode==="signup"?'Já tem conta? <a href="#" onclick="showAuth();return false">Entrar</a>':'Ainda não tem conta? <a href="#" onclick="showAuth(\\'signup\\');return false">Criar cadastro</a>'};
+function friendlyError(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/email-already-in-use":"Este e-mail já está cadastrado.","auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.","auth/invalid-email":"E-mail inválido.","auth/popup-blocked":"O navegador bloqueou a janela do Google. Permita pop-ups.","auth/unauthorized-domain":"Este domínio não está autorizado no Firebase Authentication.","permission-denied":"O Firestore recusou a operação. Confira as regras de segurança.","unavailable":"Serviço temporariamente indisponível."};return m[e?.code]||e?.message||"Não foi possível concluir. Tente novamente."}
+window.submitAuth=async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value,name=$("authName").value.trim();try{say("authMessage","Processando...","muted");if(!email||!password)throw Error("Preencha e-mail e senha.");if(authMode==="signup"){if(!name)throw Error("Informe seu nome.");const c=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,"usuarios",c.user.uid),{nome:name,email:c.user.email,criadoEm:serverTimestamp()});try{await sendEmailVerification(c.user)}catch{}say("authMessage","Cadastro criado. Confira seu e-mail para verificar a conta.","success")}else await signInWithEmailAndPassword(auth,email,password)}catch(e){say("authMessage",friendlyError(e))}};
+window.googleLogin=async()=>{try{const r=await signInWithPopup(auth,new GoogleAuthProvider()),ref=doc(db,"usuarios",r.user.uid),s=await getDoc(ref);if(!s.exists())await setDoc(ref,{nome:r.user.displayName||"Cliente",email:r.user.email,criadoEm:serverTimestamp()})}catch(e){say("authMessage",friendlyError(e))}};
+window.logout=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{if(chatUnsub){chatUnsub();chatUnsub=null}currentUser=u;if(!u){isAdmin=false;$("who").textContent="";$("loginTop").classList.remove("hidden");$("logoutTop").classList.add("hidden");show("publicHome");return}isAdmin=u.uid===ADMIN_UID;$("who").textContent=u.displayName||u.email;$("loginTop").classList.add("hidden");$("logoutTop").classList.remove("hidden");try{const r=doc(db,"usuarios",u.uid),s=await getDoc(r);if(!s.exists())await setDoc(r,{nome:u.displayName||"Cliente",email:u.email,criadoEm:serverTimestamp()})}catch(e){console.error(e)}show("app");$("welcome").textContent=isAdmin?"Painel administrativo":"Olá, "+(u.displayName||"cliente")+"!";$("roleTag").textContent=isAdmin?"ADMINISTRADOR":"ÁREA DO CLIENTE";buildNav();await navigate("inicio")});
+const clientNav=[["inicio","Início"],["pedidos","Meus pedidos"],["novo","Solicitar site"],["mensagens","Mensagens"],["notificacoes","Notificações"],["perfil","Meu perfil"],["pagamentos","Pagamentos"],["reembolsos","Reembolsos"],["avaliacoes","Avaliações"]];
+const adminNav=[["inicio","Visão geral"],["clientes","Clientes"],["pedidos","Pedidos"],["projetos","Projetos"],["mensagens","Mensagens"],["pagamentos","Pagamentos"],["reembolsos","Reembolsos"],["avaliacoes","Avaliações"],["novidades","Novidades"]];
+function buildNav(){$("nav").innerHTML=(isAdmin?adminNav:clientNav).map(([id,n])=>`<button class="${id===currentPage?"active":""}" onclick="navigate('${id}')">${n}</button>`).join("")}
+window.navigate=async p=>{if(chatUnsub){chatUnsub();chatUnsub=null}currentPage=p;buildNav();$("view").innerHTML='<div class="panel muted">Carregando...</div>';try{const pages={inicio:isAdmin?adminHome:clientHome,novo:newOrder,pedidos:ordersPage,clientes:clientsPage,projetos:projectsPage,mensagens:messagesPage,notificacoes:notificationsPage,perfil:profilePage,pagamentos:paymentsPage,reembolsos:refundsPage,avaliacoes:reviewsPage,novidades:newsPage};await(pages[p]||clientHome)()}catch(e){$("view").innerHTML=`<div class="panel error">${esc(friendlyError(e))}</div>`;console.error(e)}};
+window.refreshCurrent=()=>navigate(currentPage);
+async function rows(name,cs=[]){const s=await getDocs(query(collection(db,name),...cs));return s.docs.map(d=>({id:d.id,...d.data()}))}
+function stat(l,v){return `<div class="stat"><span class="muted">${esc(l)}</span><strong>${esc(v)}</strong></div>`}
+function statusLabel(s){return ({recebido:"Solicitação recebida",em_analise:"Em análise",aguardando_pagamento:"Aguardando pagamento",em_desenvolvimento:"Em desenvolvimento",em_revisao:"Em revisão",concluido:"Concluído",cancelado:"Cancelado",expirado:"Pagamento expirado",rejeitado:"Não aprovado"})[s]||s||"Recebido"}
+function statusClass(s){return ["concluido","pago"].includes(s)?"ok":["cancelado","expirado","rejeitado"].includes(s)?"bad":["aguardando_pagamento","em_analise","em_revisao"].includes(s)?"warn":""}
+function progress(s){const steps=["recebido","aguardando_pagamento","em_desenvolvimento","em_revisao","concluido"],idx=steps.indexOf(s);return `<div class="progress"><span style="width:${idx<0?0:(idx/(steps.length-1))*100}%"></span></div><div class="step-list">${steps.map((x,i)=>`<div class="step ${i<(idx<0?0:idx)?"done":i===idx?"current":""}"><span class="dot"></span>${statusLabel(x)}</div>`).join("")}</div>`}
+function orderCard(o){return `<div class="item"><div class="row"><h3>${esc(o.nomeSite||"Projeto")}</h3><span class="pill ${statusClass(o.status)}">${esc(statusLabel(o.status))}</span></div><p class="muted">${esc(o.categoria||"")} · ${esc(o.prazoDesejado||"Sem prazo definido")}</p><p>${esc(o.descricao||"")}</p>${!isAdmin?progress(o.status):""}<p class="small muted">Criado: ${dateText(o.criadoEm)}</p>${isAdmin?`<div class="actions">${[["em_analise","Analisar"],["aguardando_pagamento","Enviar cobrança"],["em_desenvolvimento","Iniciar após pagamento"],["em_revisao","Enviar para revisão"],["concluido","Concluir"],["cancelado","Cancelar"]].map(([st,label])=>`<button class="secondary" onclick="setOrderStatus('${o.id}','${st}')">${label}</button>`).join("")}<button onclick="startConversation('${o.clienteId}')">Conversar</button><button class="ghost" onclick="makeProjectFromOrder('${o.id}')">Criar projeto</button></div>`:""}</div>`}
+async function clientHome(){const [o,n]=await Promise.all([rows("pedidos",[where("clienteId","==",currentUser.uid)]),rows("notificacoes",[where("usuarioId","==",currentUser.uid)])]);$("view").innerHTML=`<div class="grid">${stat("Pedidos enviados",o.length)}${stat("Notificações não lidas",n.filter(x=>!x.lida).length)}</div><h2 class="section-title">Pedidos recentes</h2>${o.slice(0,5).map(orderCard).join("")||'<div class="panel muted">Você ainda não enviou pedidos.</div>'}<div class="actions"><button onclick="navigate('novo')">Solicitar um site</button></div>`}
+async function adminHome(){const [u,o,p,pa,rf]=await Promise.all([rows("usuarios"),rows("pedidos"),rows("projetos"),rows("pagamentos"),rows("reembolsos")]);$("view").innerHTML=`<div class="grid">${stat("Clientes",u.length)}${stat("Pedidos",o.length)}${stat("Projetos ativos",p.filter(x=>!["concluido","cancelado"].includes(x.status)).length)}${stat("Reembolsos pendentes",rf.filter(x=>x.status==="solicitado").length)}</div><h2 class="section-title">Pedidos recentes</h2>${o.sort((a,b)=>(b.criadoEm?.seconds||0)-(a.criadoEm?.seconds||0)).slice(0,8).map(orderCard).join("")||'<div class="panel muted">Nenhum pedido.</div>'}`}
+async function newOrder(){$("view").innerHTML=`<div class="panel"><h2>Solicitar um site</h2><p class="muted">Descreva sua ideia. A equipe analisará e enviará um orçamento.</p><form id="orderForm"><div class="form-grid"><div><label>Nome do site</label><input name="nomeSite" maxlength="100" required></div><div><label>Categoria</label><select name="categoria" required><option value="">Selecione</option><option>Site empresarial</option><option>Loja virtual</option><option>Site para games</option><option>Portfólio</option><option>Blog</option><option>Site personalizado</option></select></div><div><label>Prazo desejado</label><input name="prazoDesejado" maxlength="100" placeholder="Ex.: 15 dias"></div></div><label>Descreva o projeto</label><textarea name="descricao" maxlength="5000" required></textarea><label>Funcionalidades desejadas</label><input name="funcionalidades" placeholder="Login, catálogo, painel..."><div class="actions"><button>Enviar solicitação</button></div></form></div>`;$("orderForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await addDoc(collection(db,"pedidos"),{clienteId:currentUser.uid,nomeSite:f.get("nomeSite").trim(),categoria:f.get("categoria"),descricao:f.get("descricao").trim(),funcionalidades:String(f.get("funcionalidades")||"").split(",").map(x=>x.trim()).filter(Boolean),prazoDesejado:f.get("prazoDesejado").trim()||"Não definido",status:"recebido",criadoEm:serverTimestamp()});$("view").innerHTML='<div class="panel success">Solicitação enviada! A equipe poderá conversar com você pelo painel.</div>'}catch(err){alert(friendlyError(err))}}}
+async function ordersPage(){const d=await rows("pedidos",isAdmin?[]:[where("clienteId","==",currentUser.uid)]);$("view").innerHTML=`<h2 class="section-$("view").innerHTML=`<h2 class="section-title">Pedidos</h2>${d.map(orderCard).join("")||'<div class="panel muted">Nenhum pedido encontrado.</div>'}`}
+async function setOrderStatus(id,status){
+  try{
+    const s=await getDoc(doc(db,"pedidos",id));
+    if(!s.exists())throw Error("Pedido não encontrado.");
+    const o=s.data();
+
+    if(["em_desenvolvimento","em_revisao","concluido"].includes(status)){
+      const pays=await rows("pagamentos",[where("pedidoId","==",id)]);
+      if(!pays.some(p=>p.status==="pago"))
+        throw Error("O pagamento ainda não foi confirmado. Não é possível avançar o projeto.");
+    }
+
+    await updateDoc(doc(db,"pedidos",id),{
+      status,
+      atualizadoEm:serverTimestamp()
+    });
+
+    await addDoc(collection(db,"notificacoes"),{
+      usuarioId:o.clienteId,
+      titulo:"Atualização do pedido",
+      mensagem:`Seu pedido "${o.nomeSite||"Projeto"}" foi atualizado: ${statusLabel(status)}.`,
+      lida:false,
+      criadoEm:serverTimestamp()
+    });
+
+    alert("Status atualizado.");
+    await refreshCurrent();
+  }catch(e){alert(friendlyError(e))}
+}
+
+async function makeProjectFromOrder(id){
+  try{
+    const s=await getDoc(doc(db,"pedidos",id));
+    if(!s.exists())throw Error("Pedido não encontrado.");
+    const o=s.data();
+    const pays=await rows("pagamentos",[where("pedidoId","==",id)]);
+    if(!pays.some(p=>p.status==="pago"))
+      throw Error("O pagamento precisa estar confirmado antes de criar o projeto.");
+
+    const existing=await rows("projetos",[where("pedidoId","==",id)]);
+    if(existing.length)throw Error("Este pedido já possui um projeto.");
+
+    await addDoc(collection(db,"projetos"),{
+      pedidoId:id,
+      clienteId:o.clienteId,
+      nome:o.nomeSite||"Projeto",
+      descricao:o.descricao||"",
+      status:"em_desenvolvimento",
+      criadoEm:serverTimestamp()
+    });
+
+    await updateDoc(doc(db,"pedidos",id),{
+      status:"em_desenvolvimento",
+      atualizadoEm:serverTimestamp()
+    });
+
+    alert("Projeto criado.");
+    await refreshCurrent();
+  }catch(e){alert(friendlyError(e))}
+}
+
+async function clientsPage(){
+  const users=await rows("usuarios");
+  $("view").innerHTML=`<h2 class="section-title">Clientes cadastrados</h2>
+  ${users.map(u=>`<div class="item">
+    <div class="row"><div><h3>${esc(u.nome||"Cliente")}</h3><p class="muted small">${esc(u.email||"Sem e-mail")}</p></div>
+    <button onclick="startConversation('${u.id}')">Enviar mensagem</button></div>
+  </div>`).join("")||'<div class="panel muted">Nenhum cliente cadastrado.</div>'}`;
+}
+
+async function projectsPage(){
+  const d=await rows("projetos",isAdmin?[]:[where("clienteId","==",currentUser.uid)]);
+  $("view").innerHTML=`<h2 class="section-title">Projetos</h2>
+  ${d.map(p=>`<div class="item">
+    <div class="row"><h3>${esc(p.nome||"Projeto")}</h3><span class="pill ${statusClass(p.status)}">${esc(statusLabel(p.status))}</span></div>
+    <p class="muted">${esc(p.descricao||"")}</p>
+    <p class="small muted">Criado: ${dateText(p.criadoEm)}</p>
+  </div>`).join("")||'<div class="panel muted">Nenhum projeto encontrado.</div>'}`;
+}
+
+async function getConversationId(clientId){
+  const id=`${clientId}_${ADMIN_UID}`;
+  const ref=doc(db,"conversas",id);
+  const snap=await getDoc(ref);
+  if(!snap.exists()){
+    await setDoc(ref,{
+      clienteId:clientId,
+      adminId:ADMIN_UID,
+      participantes:[clientId,ADMIN_UID],
+      criadoEm:serverTimestamp(),
+      ultimaMensagem:"",
+      atualizadoEm:serverTimestamp()
+    });
+  }
+  return id;
+}
+
+window.startConversation=async clientId=>{
+  try{
+    if(!clientId)throw Error("Cliente não identificado.");
+    const id=await getConversationId(clientId);
+    currentChatId=id;
+    await navigate("mensagens");
+  }catch(e){alert(friendlyError(e))}
+};
+
+async function messagesPage(){
+  const convs=await rows("conversas",isAdmin?[]:[where("clienteId","==",currentUser.uid)]);
+  let html=`<h2 class="section-title">Mensagens</h2>`;
+
+  if(isAdmin){
+    const users=await rows("usuarios");
+    html+=`<div class="panel"><label>Selecionar cliente</label>
+      <select id="chatClient"><option value="">Escolha um cliente</option>
+      ${users.map(u=>`<option value="${u.id}">${esc(u.nome||u.email||u.id)}</option>`).join("")}
+      </select>
+      <div class="actions"><button id="openChat">Abrir conversa</button></div>
+    </div>`;
+  }else if(!convs.length){
+    html+=`<div class="panel"><p class="muted">Você ainda não possui uma conversa com a equipe.</p>
+      <button id="startClientChat">Iniciar conversa</button></div>`;
+  }else{
+    html+=`<div class="panel"><label>Suas conversas</label>
+      <select id="chooseChat">${convs.map(c=>`<option value="${c.id}">${esc(c.ultimaMensagem||"Conversa com a equipe")}</option>`).join("")}</select>
+      <button id="openExistingChat">Abrir conversa</button>
+    </div>`;
+  }
+
+  html+=`<div id="chatArea" class="panel ${currentChatId?"":"hidden"}">
+    <h3>Conversa</h3>
+    <div id="chatMessages" style="min-height:180px;max-height:420px;overflow:auto"></div>
+    <form id="chatForm">
+      <label>Mensagem</label>
+      <textarea id="chatText" maxlength="3000" required placeholder="Digite sua mensagem..."></textarea>
+      <div class="actions"><button>Enviar mensagem</button></div>
+    </form>
+  </div>`;
+
+  $("view").innerHTML=html;
+
+  if(isAdmin){
+    $("openChat").onclick=async()=>{
+      const clientId=$("chatClient").value;
+      if(!clientId)return alert("Selecione um cliente.");
+      currentChatId=await getConversationId(clientId);
+      await openChat(currentChatId);
+    };
+  }else if(!convs.length){
+    $("startClientChat").onclick=async()=>{
+      currentChatId=await getConversationId(currentUser.uid);
+      await openChat(currentChatId);
+    };
+  }else{
+    $("openExistingChat").onclick=()=>openChat($("chooseChat").value);
+    if(currentChatId&&convs.some(c=>c.id===currentChatId))
+      await openChat(currentChatId);
+  }
+
+  if(isAdmin&&currentChatId)await openChat(currentChatId);
+}
+
+async function openChat(id){
+  if(chatUnsub){chatUnsub();chatUnsub=null}
+  currentChatId=id;
+  $("chatArea")?.classList.remove("hidden");
+
+  const messagesRef=collection(db,"conversas",id,"mensagens");
+  chatUnsub=onSnapshot(query(messagesRef,orderBy("criadoEm","asc")),snap=>{
+    const area=$("chatMessages");
+    if(!area)return;
+    area.innerHTML=snap.docs.map(d=>{
+      const m=d.data();
+      const mine=m.remetenteId===currentUser.uid;
+      return `<div class="msg ${mine?"mine":""}">
+        <div>${esc(m.texto||"")}</div>
+        <div class="small muted">${mine?"Você":isAdmin?"Cliente":"Equipe"} · ${dateText(m.criadoEm)}</div>
+      </div>`;
+    }).join("")||'<p class="muted">Nenhuma mensagem ainda.</p>';
+    area.scrollTop=area.scrollHeight;
+  },e=>console.error("Erro no chat:",e));
+
+  $("chatForm").onsubmit=async e=>{
+    e.preventDefault();
+    const texto=$("chatText").value.trim();
+    if(!texto)return;
+    try{
+      await addDoc(messagesRef,{
+        texto,
+        remetenteId:currentUser.uid,
+        remetenteEmail:currentUser.email,
+        criadoEm:serverTimestamp()
+      });
+      await updateDoc(doc(db,"conversas",id),{
+        ultimaMensagem:texto,
+        atualizadoEm:serverTimestamp()
+      });
+      $("chatText").value="";
+    }catch(err){alert(friendlyError(err))}
+  };
+}
+
+async function notificationsPage(){
+  const d=await rows("notificacoes",[where("usuarioId","==",currentUser.uid)]);
+  $("view").innerHTML=`<h2 class="section-title">Notificações</h2>
+  ${d.map(n=>`<div class="item">
+    <h3>${esc(n.titulo||"Notificação")}</h3>
+    <p>${esc(n.mensagem||"")}</p>
+    <p class="small muted">${dateText(n.criadoEm)}</p>
+    ${!n.lida?`<button class="secondary" onclick="markNotification('${n.id}')">Marcar como lida</button>`:'<span class="pill ok">Lida</span>'}
+  </div>`).join("")||'<div class="panel muted">Nenhuma notificação.</div>'}`;
+}
+
+window.markNotification=async id=>{
+  try{
+    await updateDoc(doc(db,"notificacoes",id),{lida:true});
+    await refreshCurrent();
+  }catch(e){alert(friendlyError(e))}
+};
+
+async function profilePage(){
+  const s=await getDoc(doc(db,"usuarios",currentUser.uid));
+  const u=s.data()||{};
+  $("view").innerHTML=`<div class="panel">
+    <h2>Meu perfil</h2>
+    <label>Nome</label><input id="profileName" maxlength="100" value="${esc(u.nome||currentUser.displayName||"")}">
+    <label>E-mail</label><input value="${esc(currentUser.email||"")}" disabled>
+    <div class="actions"><button id="saveProfile">Salvar alterações</button></div>
+  </div>`;
+
+  $("saveProfile").onclick=async()=>{
+    const nome=$("profileName").value.trim();
+    if(!nome)return alert("Informe seu nome.");
+    try{
+      await setDoc(doc(db,"usuarios",currentUser.uid),{
+        nome,email:currentUser.email,atualizadoEm:serverTimestamp()
+      },{merge:true});
+      alert("Perfil atualizado.");
+    }catch(e){alert(friendlyError(e))}
+  };
+}
+
+async function paymentsPage(){
+  const d=await rows("pagamentos",isAdmin?[]:[where("clienteId","==",currentUser.uid)]);
+  $("view").innerHTML=`<h2 class="section-title">Pagamentos</h2>
+  <div class="notice">Os pagamentos exibidos aqui dependem de confirmação pelo provedor de pagamento. Esta página ainda não gera cobranças Pix reais.</div>
+  ${d.map(p=>`<div class="item">
+    <div class="row"><h3>${esc(p.descricao||"Pagamento de projeto")}</h3>
+    <span class="pill ${p.status==="pago"?"ok":p.status==="expirado"?"bad":"warn"}">${esc(p.status||"pendente")}</span></div>
+    <p><b>${money(p.valor)}</b></p>
+    <p class="small muted">Pedido: ${esc(p.pedidoId||"—")}</p>
+    <p class="small muted">Criado: ${dateText(p.criadoEm)}</p>
+  </div>`).join("")||'<div class="panel muted">Nenhum pagamento registrado.</div>'}`;
+
+  if(isAdmin){
+    $("view").innerHTML+=`<div class="panel">
+      <h3>Registrar cobrança pendente</h3>
+      <p class="muted small">Este registro não confirma recebimento e não gera QR Code Pix.</p>
+      <label>Pedido</label><select id="paymentOrder"><option value="">Selecione</option></select>
+      <label>Valor em reais</label><input id="paymentValue" type="number" min="0.01" step="0.01">
+      <label>Descrição</label><input id="paymentDescription" maxlength="150">
+      <button id="createPayment">Registrar cobrança pendente</button>
+    </div>`;
+
+    const orders=await rows("pedidos");
+    $("paymentOrder").innerHTML+ = "";
+    $("paymentOrder").innerHTML=`<option value="">Selecione</option>${orders.map(o=>`<option value="${o.id}">${esc(o.nomeSite||"Pedido")} — ${esc(o.clienteId)}</option>`).join("")}`;
+
+    $("createPayment").onclick=async()=>{
+      const pedidoId=$("paymentOrder").value;
+      const valor=Number($("paymentValue").value);
+      const descricao=$("paymentDescription").value.trim();
+      if(!pedidoId||!Number.isFinite(valor)||valor<=0)return alert("Informe o pedido e um valor válido.");
+      const order=orders.find(o=>o.id===pedidoId);
+      if(!order)return alert("Pedido não encontrado.");
+      try{
+        await addDoc(collection(db,"pagamentos"),{
+          pedidoId,clienteId:order.clienteId,valor,descricao,
+          status:"pendente",criadoEm:serverTimestamp()
+        });
+        alert("Cobrança pendente registrada. Nenhum pagamento foi confirmado.");
+        await refreshCurrent();
+      }catch(e){alert(friendlyError(e))}
+    };
+  }
+}
+
+async function refundsPage(){
+  const d=await rows("reembolsos",isAdmin?[]:[where("clienteId","==",currentUser.uid)]);
+  $("view").innerHTML=`<h2 class="section-title">Reembolsos</h2>
+  ${d.map(r=>`<div class="item">
+    <div class="row"><h3>Solicitação de reembolso</h3><span class="pill ${r.status==="concluido"?"ok":"warn"}">${esc(r.status||"solicitado")}</span></div>
+    <p>${esc(r.motivo||"Sem justificativa")}</p>
+    <p class="small muted">Valor: ${money(r.valor)}</p>
+    ${isAdmin&&r.status==="solicitado"?`<div class="actions">
+      <button class="secondary" onclick="updateRefund('${r.id}','em_analise')">Analisar</button>
+      <button class="secondary" onclick="updateRefund('${r.id}','aprovado')">Aprovar solicitação</button>
+      <button class="danger" onclick="updateRefund('${r.id}','rejeitado')">Rejeitar</button>
+    </div>`:""}
+    ${isAdmin&&r.status==="aprovado"?`<button onclick="updateRefund('${r.id}','concluido')">Marcar devolução concluída</button>`:""}
+  </div>`).join("")||'<div class="panel muted">Nenhuma solicitação de reembolso.</div>'}`;
+
+  if(!isAdmin){
+    $("view").innerHTML+=`<div class="panel">
+      <h3>Solicitar reembolso</h3>
+      <label>Pagamento</label><select id="refundPayment"><option value="">Selecione um pagamento</option></select>
+      <label>Motivo</label><textarea id="refundReason" maxlength="1000" required></textarea>
+      <button id="sendRefund">Enviar solicitação</button>
+      <p class="small muted">A solicitação será analisada. O registro nesta página não realiza a transferência de dinheiro.</p>
+    </div>`;
+
+    const pays=await rows("pagamentos",[where("clienteId","==",currentUser.uid),where("status","==","pago")]);
+    $("refundPayment").innerHTML+=pays.map(p=>`<option value="${p.id}">${money(p.valor)} — ${esc(p.descricao||"Pagamento")}</option>`).join("");
+
+    $("sendRefund").onclick=async()=>{
+      const pagamentoId=$("refundPayment").value;
+      const motivo=$("refundReason").value.trim();
+      const p=pays.find(x=>x.id===pagamentoId);
+      if(!p||!motivo)return alert("Selecione um pagamento e informe o motivo.");
+      try{
+        await addDoc(collection(db,"reembolsos"),{
+          pagamentoId,clienteId:currentUser.uid,
+          valor:p.valor,motivo,status:"solicitado",
+          criadoEm:serverTimestamp()
+        });
+        alert("Solicitação enviada.");
+        await refreshCurrent();
+      }catch(e){alert(friendlyError(e))}
+    };
+  }
+}
+
+window.updateRefund=async(id,status)=>{
+  try{
+    await updateDoc(doc(db,"reembolsos",id),{
+      status,atualizadoEm:serverTimestamp()
+    });
+    alert("Solicitação atualizada. A devolução financeira precisa ser processada separadamente.");
+    await refreshCurrent();
+  }catch(e){alert(friendlyError(e))}
+};
+
+async function reviewsPage(){
+  const d=await rows("avaliacoes",isAdmin?[]:[where("clienteId","==",currentUser.uid)]);
+  $("view").innerHTML=`<h2 class="section-title">Avaliações</h2>
+  ${d.map(r=>`<div class="item">
+    <h3>${"★".repeat(Math.max(0,Math.min(5,Number(r.nota)||0)))}</h3>
+    <p>${esc(r.comentario||"")}</p>
+    <p class="small muted">${dateText(r.criadoEm)}</p>
+  </div>`).join("")||'<div class="panel muted">Nenhuma avaliação encontrada.</div>'}`;
+
+  if(!isAdmin){
+    const projects=await rows("projetos",[where("clienteId","==",currentUser.uid),where("status","==","concluido")]);
+    $("view").innerHTML+=`<div class="panel">
+      <h3>Avaliar um projeto</h3>
+      <label>Projeto</label><select id="reviewProject"><option value="">Selecione</option>
+      ${projects.map(p=>`<option value="${p.id}">${esc(p.nome||"Projeto")}</option>`).join("")}</select>
+      <label>Nota</label><select id="reviewRating"><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select>
+      <label>Comentário</label><textarea id="reviewComment" maxlength="1000"></textarea>
+      <button id="sendReview">Enviar avaliação</button>
+    </div>`;
+
+    $("sendReview").onclick=async()=>{
+      const projetoId=$("reviewProject").value;
+      const nota=Number($("reviewRating").value);
+      const comentario=$("reviewComment").value.trim();
+      if(!projetoId)return alert("Selecione um projeto.");
+      try{
+        const existing=await rows("avaliacoes",[where("projetoId","==",projetoId)]);
+        if(existing.some(x=>x.clienteId===currentUser.uid))throw Error("Você já avaliou este projeto.");
+        await addDoc(collection(db,"avaliacoes"),{
+          projetoId,clienteId:currentUser.uid,nota,comentario,
+          criadoEm:serverTimestamp()
+        });
+        alert("Avaliação enviada.");
+        await refreshCurrent();
+      }catch(e){alert(friendlyError(e))}
+    };
+  }
+}
+
+async function newsPage(){
+  const d=await rows("novidades");
+  $("view").innerHTML=`<h2 class="section-title">Novidades</h2>
+  ${d.map(n=>`<div class="item">
+    <h3>${esc(n.titulo||"Novidade")}</h3>
+    <p>${esc(n.texto||"")}</p>
+    <p class="small muted">${dateText(n.criadoEm)}</p>
+  </div>`).join("")||'<div class="panel muted">Nenhuma novidade publicada.</div>'}`;
+
+  if(isAdmin){
+    $("view").innerHTML+=`<div class="panel">
+      <h3>Publicar novidade</h3>
+      <label>Título</label><input id="newsTitle" maxlength="120">
+      <label>Texto</label><textarea id="newsText" maxlength="3000"></textarea>
+      <button id="publishNews">Publicar</button>
+    </div>`;
+
+    $("publishNews").onclick=async()=>{
+      const titulo=$("newsTitle").value.trim();
+      const texto=$("newsText").value.trim();
+      if(!titulo||!texto)return alert("Preencha título e texto.");
+      try{
+        await addDoc(collection(db,"novidades"),{
+          titulo,texto,autorId:currentUser.uid,
+          criadoEm:serverTimestamp()
+        });
+        alert("Novidade publicada.");
+        await refreshCurrent();
+      }catch(e){alert(friendlyError(e))}
+    };
+  }
+}
+
+</script>
+</body>
+</html>
